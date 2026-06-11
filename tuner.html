@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f2a28" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="site.webmanifest" />
+    <title>Free Guitar Tuner | String Counter</title>
+    <meta
+      name="description"
+      content="A free, simple, spam-free guitar tuner for standard, Drop D, half-step down, DADGAD, open G, open D, and open C tunings."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "@id": "#guitar-tuner",
+        "name": "String Counter Free Guitar Tuner",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "description": "A free browser-based guitar tuner for standard and common alternate tunings that uses microphone input without accounts, ads, or uploads.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": "#tuner-faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this guitar tuner upload audio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tuner uses browser microphone permission and processes pitch detection on your device. This site does not upload or store microphone audio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is the guitar tuner not detecting my string?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Allow microphone access, pluck one open string clearly, reduce room noise, and move closer to the microphone. If the tuner chooses the wrong string, select the exact string target before tuning."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is Drop D tuning?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Drop D lowers only the lowest string from E to D. The notes from low to high are D, A, D, G, B, and E."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is DADGAD tuning?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DADGAD is an alternate guitar tuning with notes D, A, D, G, A, and D from low to high. It is common for acoustic, folk, fingerstyle, and open-sounding chord shapes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should beginners use standard tuning?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most beginners should start with standard tuning because lessons, chord charts, and tabs usually assume it. Use alternate tunings when a song or style specifically calls for them."
+            }
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="content-page">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-brand" href="index.html">String Counter</a>
+      <div class="nav-links">
+        <a href="index.html">Picker</a>
+        <a href="tuner.html">Tuner</a>
+        <a href="guides/index.html">Guides</a>
+        <a href="affiliate-disclosure.html">Disclosure</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="tuner-page" aria-labelledby="tuner-page-title">
+        <div class="tuner-shell">
+          <header class="tuner-intro">
+            <p class="eyebrow">Free Tool</p>
+            <h1 id="tuner-page-title">Free guitar tuner.</h1>
+            <p>
+              A clean microphone tuner for standard and common alternate tunings. No account, no ads, no email, and no
+              audio uploads.
+            </p>
+            <div class="hero-proof tuner-proof" aria-label="Tuner details">
+              <span>Free</span>
+              <span>Spam-free</span>
+              <span>Mic audio stays local</span>
+              <span>Alternate tunings</span>
+            </div>
+          </header>
+
+          <section class="tuner-panel" aria-labelledby="tuner-title">
+            <div class="tuner-top">
+              <div>
+                <p class="step-kicker" id="tuner-status">Ready</p>
+                <h2 id="tuner-title">Tune one string at a time.</h2>
+              </div>
+              <div class="tuner-controls">
+                <button class="primary-button" id="tuner-start" type="button">Start tuner</button>
+                <button class="secondary-button" id="tuner-stop" type="button" disabled>Stop</button>
+              </div>
+            </div>
+
+            <div class="tuner-readout" aria-live="polite">
+              <p class="tuner-note" id="tuner-note">--</p>
+              <p class="tuner-direction" id="tuner-direction">Tap Start tuner and allow microphone access.</p>
+              <div class="tuner-meter" aria-hidden="true">
+                <span class="tuner-center"></span>
+                <span class="tuner-needle" id="tuner-needle"></span>
+              </div>
+              <div class="tuner-meter-labels" aria-hidden="true">
+                <span>Flat</span>
+                <span>In tune</span>
+                <span>Sharp</span>
+              </div>
+            </div>
+
+            <div class="tuner-stats">
+              <div>
+                <span>Detected</span>
+                <strong id="tuner-frequency">-- Hz</strong>
+              </div>
+              <div>
+                <span>Target</span>
+                <strong id="tuner-target">Auto</strong>
+              </div>
+              <div>
+                <span>Offset</span>
+                <strong id="tuner-cents">-- cents</strong>
+              </div>
+            </div>
+
+            <div class="tuner-target-block">
+              <p class="tuner-target-label" id="tuner-target-label">Standard string targets</p>
+              <div class="tuner-targets" id="tuner-targets" aria-label="Tuning target">
+                <button class="target-button is-selected" type="button" data-note="auto">Auto</button>
+                <button class="target-button" type="button" data-note="E2">Low E</button>
+                <button class="target-button" type="button" data-note="A2">A</button>
+                <button class="target-button" type="button" data-note="D3">D</button>
+                <button class="target-button" type="button" data-note="G3">G</button>
+                <button class="target-button" type="button" data-note="B3">B</button>
+                <button class="target-button" type="button" data-note="E4">High E</button>
+              </div>
+            </div>
+
+            <div class="tuner-tuning-block">
+              <p class="tuner-target-label">Alternative tunings</p>
+              <div class="tuner-tunings" id="tuner-tunings" aria-label="Alternative tuning presets">
+                <button class="tuning-button is-selected" type="button" data-tuning="standard">Standard</button>
+                <button class="tuning-button" type="button" data-tuning="dropD">Drop D</button>
+                <button class="tuning-button" type="button" data-tuning="halfStepDown">Half-step down</button>
+                <button class="tuning-button" type="button" data-tuning="wholeStepDown">Whole step down</button>
+                <button class="tuning-button" type="button" data-tuning="dadgad">DADGAD</button>
+                <button class="tuning-button" type="button" data-tuning="openG">Open G</button>
+                <button class="tuning-button" type="button" data-tuning="openD">Open D</button>
+                <button class="tuning-button" type="button" data-tuning="openC">Open C</button>
+              </div>
+            </div>
+
+            <p class="tuner-note-copy" id="tuner-note-copy">
+              Use one plucked string at a time. Pick Auto for Standard, or choose a string target if the room is noisy.
+            </p>
+          </section>
+        </div>
+      </section>
+
+      <article class="article-layout tuner-help">
+        <section class="article-section">
+          <h2>How to use it</h2>
+          <ol class="text-list">
+            <li>Tap Start tuner and allow microphone access.</li>
+            <li>Choose Standard or one of the alternate tuning presets.</li>
+            <li>Pluck one open string.</li>
+            <li>Turn the tuner until the note is centered and marked in tune.</li>
+            <li>If the tuner grabs the wrong string in a noisy room, tap the exact string target first.</li>
+          </ol>
+        </section>
+
+        <section class="article-section" aria-labelledby="tuner-faq-title">
+          <h2 id="tuner-faq-title">Tuner questions</h2>
+          <div class="faq-list">
+            <details>
+              <summary>Does this guitar tuner upload audio?</summary>
+              <p>
+                No. The tuner uses browser microphone permission and processes pitch detection on your device. This
+                site does not upload or store microphone audio.
+              </p>
+            </details>
+            <details>
+              <summary>Why is the tuner not detecting my string?</summary>
+              <p>
+                Allow microphone access, pluck one open string clearly, reduce room noise, and move closer to the
+                microphone. If the tuner chooses the wrong string, select the exact string target before tuning.
+              </p>
+            </details>
+            <details>
+              <summary>What is Drop D tuning?</summary>
+              <p>
+                Drop D lowers only the lowest string from E to D. The notes from low to high are D, A, D, G, B, and E.
+              </p>
+            </details>
+            <details>
+              <summary>What is DADGAD tuning?</summary>
+              <p>
+                DADGAD is an alternate guitar tuning with notes D, A, D, G, A, and D from low to high. It is common for
+                acoustic, folk, fingerstyle, and open-sounding chord shapes.
+              </p>
+            </details>
+            <details>
+              <summary>Should beginners use standard tuning?</summary>
+              <p>
+                Most beginners should start with standard tuning because lessons, chord charts, and tabs usually assume
+                it. Use alternate tunings when a song or style specifically calls for them.
+              </p>
+            </details>
+          </div>
+        </section>
+
+        <section class="article-section">
+          <h2>If tuning does not fix it</h2>
+          <p>
+            If the guitar is in tune but still sounds dull, feels rough, or will not settle after stretching, the strings
+            may simply be ready to change. The <a href="index.html#picker-tool">string picker</a> can suggest a safer
+            starting set for your guitar.
+          </p>
+        </section>
+
+        <section class="article-section">
+          <h2>Privacy</h2>
+          <p>
+            The tuner listens through the browser microphone permission. Audio is processed on your device and is not
+            uploaded by this site. See the <a href="privacy.html">privacy policy</a>.
+          </p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>String Counter recommendations are broad-fit guidance. Check your guitar setup before making large gauge jumps.</span>
+      <span class="footer-links">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="affiliate-disclosure.html">Affiliate disclosure</a>
+        <a href="site-map.html">Sitemap</a>
+      </span>
+    </footer>
+
+    <script src="tuner.js"></script>
+  </body>
+</html>

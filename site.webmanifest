@@ -1,0 +1,16 @@
+{
+  "name": "String Counter",
+  "short_name": "String Counter",
+  "description": "A guitar string picker and buying guide.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f8f3ea",
+  "theme_color": "#1f2a28",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml"
+    }
+  ]
+}

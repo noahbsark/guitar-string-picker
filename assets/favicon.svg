@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="String Counter">
+  <rect width="64" height="64" rx="8" fill="#1f2a28"/>
+  <path d="M17 45c8-17 17-29 34-36-6 17-18 29-36 38z" fill="#d8ad4f"/>
+  <path d="M22 40c7-11 15-19 28-27" fill="none" stroke="#fffaf1" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="20" cy="43" r="3" fill="#b94c3d"/>
+</svg>

@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f2a28" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="site.webmanifest" />
+    <title>String Counter | Guitar String Picker</title>
+    <meta
+      name="description"
+      content="Answer a few guitar setup questions and get 2-3 string recommendations, then use the free guitar tuner before you play."
+    />
+    <meta property="og:title" content="String Counter | Guitar String Picker" />
+    <meta
+      property="og:description"
+      content="Answer six guitar setup questions, get 2-3 practical string recommendations, and use the free guitar tuner."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="String Counter" />
+    <meta property="og:image" content="assets/string-picker-workbench.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="String Counter | Guitar String Picker" />
+    <meta
+      name="twitter:description"
+      content="Answer six guitar setup questions, get 2-3 practical string recommendations, and use the free guitar tuner."
+    />
+    <meta name="twitter:image" content="assets/string-picker-workbench.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "#website",
+            "name": "String Counter",
+            "description": "A static guitar string picker, buying-guide, and free tuner site for acoustic, electric, bass, nylon, 12-string, baritone, extended-range, and resonator guitars.",
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "#picker",
+            "name": "String Counter Guitar String Picker",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "description": "Answer six setup questions and get two to three practical guitar string recommendations.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "ItemList",
+            "@id": "#buying-guides",
+            "name": "Guitar string buying guides",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "What guitar strings should I use?",
+                "url": "guides/what-guitar-strings-should-i-use.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Best guitar strings for beginners",
+                "url": "guides/best-guitar-strings-for-beginners.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Acoustic guitar strings",
+                "url": "guides/acoustic-guitar-strings.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Electric guitar strings",
+                "url": "guides/electric-guitar-strings.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "name": "Bass strings",
+                "url": "guides/bass-guitar-strings.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
+                "name": "String gauge guide",
+                "url": "guides/string-gauge-guide.html"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What guitar string gauge should I start with?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For electric guitar, start with 9-42 for an easier feel or 10-46 for the normal middle. For steel-string acoustic, 12-53 light gauge is the safest first stop. For bass, 45-105 is a common balanced four-string choice."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are coated guitar strings worth it?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Coated strings are worth considering if strings go dull quickly, you play often, or you dislike changing strings. Uncoated strings are still a good choice when you want lower cost or the most familiar fresh string feel."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What strings are best for beginners?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Beginners usually benefit from lighter strings. Try 9-42 on electric, extra light or light strings on acoustic, and normal or light tension on nylon guitars. Very heavy strings can make the guitar harder to learn."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should I change strings before recording?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "If the strings sound dull, feel rough, or will not tune cleanly, change them before recording. If you want a warmer, less-bright sound, give new strings a little playing time before the take."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can heavier strings damage my guitar?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A small gauge move is usually routine, but large jumps can affect neck relief, action, intonation, nut slots, and tremolo balance. Older acoustics and lightly built guitars deserve extra caution."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you have a free guitar tuner?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. String Counter includes a free browser guitar tuner that uses microphone permission, supports standard and common alternate tunings, and does not require an account or email."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="preload" href="assets/string-picker-workbench.webp" as="image" type="image/webp" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#picker-tool">Skip to picker</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-brand" href="index.html">String Counter</a>
+      <div class="nav-links">
+        <a href="index.html">Picker</a>
+        <a href="tuner.html">Tuner</a>
+        <a href="guides/index.html">Guides</a>
+        <a href="affiliate-disclosure.html">Disclosure</a>
+      </div>
+    </nav>
+
+    <main class="app-shell">
+      <section class="picker-stage" aria-label="Guitar string picker">
+        <div class="stage-image" aria-hidden="true"></div>
+        <div class="stage-overlay" aria-hidden="true"></div>
+
+        <div class="stage-content">
+          <header class="brand-block">
+            <p class="eyebrow">String Counter</p>
+            <h1>Find strings that fit your guitar.</h1>
+            <p class="lede">
+              Tell us your guitar, tuning, feel, tone, and budget. Get a practical first pick plus clear alternates.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-button hero-start-link" href="#picker-tool">Find my string set</a>
+            </div>
+            <p class="hero-reassurance">No email. Takes about 60 seconds. Safe defaults if you are not sure.</p>
+            <div class="hero-proof" aria-label="Picker details">
+              <span>6 quick questions</span>
+              <span>2-3 clear picks</span>
+              <span>No email</span>
+              <span>Plain-English reasons</span>
+            </div>
+          </header>
+
+          <section class="tool-panel" id="picker-tool" aria-live="polite">
+            <div class="tool-top">
+              <div>
+                <p class="step-kicker" id="step-kicker">Question 1 of 6</p>
+                <h2 id="question-title" tabindex="-1">What are you stringing?</h2>
+              </div>
+              <button class="icon-button" id="reset-button" type="button" aria-label="Start over" title="Start over">
+                <span aria-hidden="true">&#8634;</span>
+              </button>
+            </div>
+
+            <div class="progress-track" aria-hidden="true">
+              <span class="progress-bar" id="progress-bar"></span>
+            </div>
+            <div class="step-dots" id="step-dots" aria-label="Quiz progress"></div>
+
+            <div class="answer-grid" id="answer-grid"></div>
+            <p class="question-context" id="question-context">
+              This helps match the set to your guitar before tone or brand preferences.
+            </p>
+            <p class="question-hint" id="question-hint">Pick the closest answer. Not sure? Choose the safest default.</p>
+            <p class="picker-trust-note">
+              Picks are based on instrument fit, tuning, gauge, feel, tone, lifespan, and budget. Affiliate links do not
+              change the order.
+            </p>
+            <div class="saved-setup" id="saved-setup" hidden>
+              <div>
+                <strong>Saved setup</strong>
+                <span id="saved-setup-summary">Your last saved result is ready.</span>
+              </div>
+              <div class="saved-setup-actions">
+                <button class="secondary-button compact" id="use-saved-setup-button" type="button">Use it</button>
+                <button class="text-button" id="clear-saved-setup-button" type="button">Clear</button>
+              </div>
+            </div>
+            <noscript>
+              <div class="noscript-note">
+                The picker needs JavaScript to give personalized recommendations. You can still use the
+                <a href="guides/index.html">buying guides</a> to compare acoustic, electric, bass, nylon, 12-string,
+                baritone, and resonator strings.
+              </div>
+            </noscript>
+
+            <div class="tool-actions">
+              <button class="secondary-button" id="back-button" type="button">
+                <span aria-hidden="true">&lsaquo;</span>
+                Back
+              </button>
+              <button class="primary-button" id="next-button" type="button">
+                Next
+                <span aria-hidden="true">&rsaquo;</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="tool-promo-band" aria-labelledby="tool-promo-title">
+        <div class="content-inner tool-promo">
+          <div>
+            <p class="eyebrow">Free Tuner</p>
+            <h2 id="tool-promo-title">Tune before you judge the strings.</h2>
+            <p>
+              Use the simple microphone tuner for Standard, Drop D, half-step down, DADGAD, Open G, Open D, and Open C.
+              No email, no ads, and the audio stays on your device.
+            </p>
+          </div>
+          <a class="primary-button tool-promo-link" href="tuner.html">Open free tuner</a>
+        </div>
+      </section>
+
+      <section class="results-band" id="results" hidden>
+        <div class="results-inner">
+          <div class="results-heading">
+            <div>
+              <p class="eyebrow">Your Match</p>
+              <h2 id="results-title" tabindex="-1">Your best string picks</h2>
+            </div>
+            <div class="results-actions">
+              <button class="secondary-button compact" id="copy-results-button" type="button">
+                Copy result link
+              </button>
+              <button class="secondary-button compact" id="save-setup-button" type="button">
+                Save this setup
+              </button>
+              <button class="secondary-button compact" id="edit-button" type="button">
+                <span aria-hidden="true">&lsaquo;</span>
+                Change answers
+              </button>
+            </div>
+          </div>
+
+          <div class="answer-summary" id="answer-summary"></div>
+          <p class="results-status" id="results-status" role="status" aria-live="polite"></p>
+          <div class="result-decision" id="result-decision" aria-label="Top recommendation"></div>
+          <section class="personal-notes" id="personal-notes" aria-labelledby="personal-notes-title">
+            <div class="personal-notes-heading">
+              <p class="eyebrow">Why This Fits</p>
+              <h3 id="personal-notes-title">Plain-English checks</h3>
+            </div>
+            <div class="personal-note-grid" id="personal-note-grid"></div>
+          </section>
+          <div class="alternate-heading" id="alternate-heading">
+            <div>
+              <p class="eyebrow">Alternative Recommendations</p>
+              <h3>Use these if one tradeoff matters more than the top pick.</h3>
+            </div>
+            <p>These are still good fits, but each one gives up something to gain a clearer benefit.</p>
+          </div>
+          <div class="recommendation-grid" id="recommendation-grid"></div>
+          <p class="affiliate-note">
+            Paid links: As an Amazon Associate I earn from qualifying purchases. Product buttons open Amazon search
+            results with the affiliate tag <strong>heritagelawof-20</strong>.
+          </p>
+          <div class="quick-compare" aria-labelledby="quick-compare-title">
+            <h3 id="quick-compare-title">Compare options at a glance</h3>
+            <div class="compare-grid" id="compare-grid"></div>
+          </div>
+          <div class="support-grid">
+            <details class="support-panel before-buy" open>
+              <summary id="before-buy-title">Before you buy: quick checks</summary>
+              <ul id="before-buy-list">
+                <li>Big gauge jumps can need a setup, especially on electric, bass, baritone, and low-tuned guitars.</li>
+                <li>Nylon guitars need nylon strings. Do not put steel acoustic strings on a classical guitar.</li>
+                <li>12-string, baritone, bass, and resonator guitars usually need dedicated sets made for that instrument.</li>
+                <li>If you are unsure, start with light or regular gauge before trying heavier sets.</li>
+              </ul>
+            </details>
+            <details class="support-panel result-faq">
+              <summary id="result-faq-title">Common questions about this result</summary>
+              <dl class="mini-faq-list" id="result-faq-list">
+                <div>
+                  <dt>Should I buy the top pick?</dt>
+                  <dd>Start with the top pick if you want the safest match. Compare alternatives if one benefit matters more.</dd>
+                </div>
+              </dl>
+            </details>
+            <details class="support-panel method-panel">
+              <summary id="method-title">How this recommendation was chosen</summary>
+              <ol id="method-list">
+                <li>First, the picker filters out string sets that do not fit your instrument.</li>
+                <li>Then it weighs tuning, gauge, feel, tone, lifespan, and budget.</li>
+                <li>Alternates are included only when they offer a clear tradeoff.</li>
+                <li>Affiliate links do not change which set is recommended first.</li>
+              </ol>
+            </details>
+            <details class="support-panel after-install">
+              <summary id="after-install-title">After the string change</summary>
+              <ol id="after-install-list">
+                <li>Tune to pitch, gently stretch the strings, then retune.</li>
+                <li>Play for a few minutes before judging the tone or feel.</li>
+                <li>If the guitar suddenly buzzes or will not tune cleanly, check setup before blaming the strings.</li>
+              </ol>
+            </details>
+            <details class="support-panel next-reads">
+              <summary id="next-reads-title">Learn why this recommendation works</summary>
+              <div class="mini-link-grid" id="next-read-links">
+                <a href="guides/string-gauge-guide.html">String gauge guide</a>
+                <a href="guides/string-materials.html">String materials</a>
+                <a href="guides/coated-vs-uncoated-strings.html">Coated vs uncoated</a>
+              </div>
+            </details>
+            <details class="support-panel glossary-panel">
+              <summary id="glossary-title">String terms, plain English</summary>
+              <dl class="glossary-list" id="glossary-list">
+                <div>
+                  <dt>Gauge</dt>
+                  <dd>String thickness. Lighter usually feels easier; heavier usually gives more tension.</dd>
+                </div>
+                <div>
+                  <dt>Material</dt>
+                  <dd>The wrap and core recipe that affects feel, brightness, warmth, and lifespan.</dd>
+                </div>
+              </dl>
+            </details>
+            <details class="support-panel change-day">
+              <summary id="change-day-title">Useful on string-change day</summary>
+              <p>Optional tools that make changing, tuning, and cleaning strings less frustrating.</p>
+              <div class="change-day-grid" id="change-day-grid">
+                <a class="change-day-card" href="https://www.amazon.com/s?k=guitar+string+winder+cutter&tag=heritagelawof-20" target="_blank" rel="sponsored nofollow noopener">
+                  <span>String winder and cutter</span>
+                  <small>Speeds up the change and trims string ends cleanly.</small>
+                </a>
+                <a class="change-day-card" href="https://www.amazon.com/s?k=clip+on+guitar+tuner&tag=heritagelawof-20" target="_blank" rel="sponsored nofollow noopener">
+                  <span>Clip-on tuner</span>
+                  <small>Useful while new strings stretch and settle.</small>
+                </a>
+                <a class="change-day-card" href="https://www.amazon.com/s?k=guitar+microfiber+cloth&tag=heritagelawof-20" target="_blank" rel="sponsored nofollow noopener">
+                  <span>Microfiber cloth</span>
+                  <small>Wipe strings and hardware after playing.</small>
+                </a>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-band" id="guides">
+        <div class="content-inner">
+          <div class="section-heading">
+            <p class="eyebrow">Buying Guides</p>
+            <h2>Evergreen string guides for the common decisions.</h2>
+            <p>
+              Use the picker when you want the fastest answer, or browse a guide when you already know the instrument
+              and want to understand the tradeoffs.
+            </p>
+          </div>
+          <div class="guide-grid">
+            <a class="guide-card" href="guides/what-guitar-strings-should-i-use.html">
+              <span>What strings should I use?</span>
+              <small>A quick written answer by guitar type, tuning, feel, and budget.</small>
+            </a>
+            <a class="guide-card" href="guides/best-guitar-strings-for-beginners.html">
+              <span>Beginner guitar strings</span>
+              <small>Comfortable first choices for electric, acoustic, nylon, and bass.</small>
+            </a>
+            <a class="guide-card" href="guides/acoustic-guitar-strings.html">
+              <span>Acoustic guitar strings</span>
+              <small>Phosphor bronze, 80/20, coated sets, fingerstyle, and flatpicking.</small>
+            </a>
+            <a class="guide-card" href="guides/electric-guitar-strings.html">
+              <span>Electric guitar strings</span>
+              <small>Nickel, pure nickel, flatwounds, gauges, and low tunings.</small>
+            </a>
+            <a class="guide-card" href="guides/bass-guitar-strings.html">
+              <span>Bass strings</span>
+              <small>Roundwound, flatwound, four-string, five-string, and scale length.</small>
+            </a>
+            <a class="guide-card" href="guides/string-gauge-guide.html">
+              <span>String gauge guide</span>
+              <small>How gauge changes feel, tone, tuning stability, and setup.</small>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-band">
+        <div class="content-inner">
+          <div class="section-heading">
+            <p class="eyebrow">Quick Answers</p>
+            <h2>Common guitar string questions.</h2>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>What guitar string gauge should I start with?</summary>
+              <p>
+                For electric guitar, start with 9-42 for an easier feel or 10-46 for the normal middle. For steel-string
+                acoustic, 12-53 light gauge is the safest first stop. For bass, 45-105 is a common balanced four-string
+                choice. The <a href="guides/string-gauge-guide.html">string gauge guide</a> explains the tradeoffs.
+              </p>
+            </details>
+            <details>
+              <summary>Are coated guitar strings worth it?</summary>
+              <p>
+                Coated strings are worth considering if strings go dull quickly, you play often, or you dislike changing
+                strings. Uncoated strings are still a good choice when you want lower cost or the most familiar fresh
+                string feel. See <a href="guides/coated-vs-uncoated-strings.html">coated vs uncoated strings</a>.
+              </p>
+            </details>
+            <details>
+              <summary>What strings are best for beginners?</summary>
+              <p>
+                Beginners usually benefit from lighter strings. Try 9-42 on electric, extra light or light strings on
+                acoustic, and normal or light tension on nylon guitars. Very heavy strings can make the guitar harder to
+                learn.
+              </p>
+            </details>
+            <details>
+              <summary>Should I change strings before recording?</summary>
+              <p>
+                If the strings sound dull, feel rough, or will not tune cleanly, change them before recording. If you
+                want a warmer, less-bright sound, give new strings a little playing time before the take.
+              </p>
+            </details>
+            <details>
+              <summary>Can heavier strings damage my guitar?</summary>
+              <p>
+                A small gauge move is usually routine, but large jumps can affect neck relief, action, intonation, nut
+                slots, and tremolo balance. Older acoustics and lightly built guitars deserve extra caution.
+              </p>
+            </details>
+            <details>
+              <summary>Do you have a free guitar tuner?</summary>
+              <p>
+                Yes. Use the <a href="tuner.html">free guitar tuner</a> for standard tuning, Drop D, half-step down,
+                whole-step down, DADGAD, Open G, Open D, and Open C. It runs in the browser and does not require an
+                email address.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>String Counter recommendations are broad-fit guidance. Check your guitar setup before making large gauge jumps.</span>
+      <span class="footer-links">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="affiliate-disclosure.html">Affiliate disclosure</a>
+        <a href="site-map.html">Sitemap</a>
+      </span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
